@@ -8,8 +8,6 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        // Fresh HOT 10S package ID avoids conflicts with earlier test builds
-        // that may have been signed with a different temporary CI key.
         applicationId = "com.roohu.pcbox.hot10s"
         minSdk = 26
         targetSdk = 28
@@ -23,7 +21,8 @@ android {
     }
 
     androidResources {
-        noCompress += listOf("gz")
+        // Avoid the ZIP compressor allocating a huge heap for bundled runtimes.
+        noCompress += listOf("gz", "box64")
     }
 
     compileOptions {
