@@ -166,15 +166,15 @@ class MainActivity : Activity() {
         return p.exitValue()
     }
 
-    private val wineFind = "W=/opt/wine/bin/wine64; [ -x \\$W ] || W=/opt/wine/bin/wine; "
+    private val wineFind = "W=/opt/wine/bin/wine64; [ -x \$W ] || W=/opt/wine/bin/wine; "
     private fun testLinux() { guest("uname -a; head -n 3 /etc/os-release") }
     private fun testBox64() {
         guest("box64 --version; echo; echo 'Running an x86_64 (PC) program:'; box64 /usr/local/share/x64test/uname -a")
         log("If x86_64 appears above, Box64 works.")
     }
-    private fun testWineVersion() { guest(wineFind + "box64 \\$W --version", 300) }
+    private fun testWineVersion() { guest(wineFind + "box64 \$W --version", 300) }
     private fun testWineCmd() {
         log("First run initializes Wine and may take several minutes.")
-        guest(wineFind + "box64 \\$W cmd /c echo Hello from Windows", 900)
+        guest(wineFind + "box64 \$W cmd /c echo Hello from Windows", 900)
     }
 }
