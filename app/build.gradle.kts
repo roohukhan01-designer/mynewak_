@@ -8,11 +8,13 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.roohu.pcbox"
+        // Fresh HOT 10S package ID avoids conflicts with earlier test builds
+        // that may have been signed with a different temporary CI key.
+        applicationId = "com.roohu.pcbox.hot10s"
         minSdk = 26
         targetSdk = 28
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
         ndk { abiFilters += "arm64-v8a" }
     }
 
