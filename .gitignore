@@ -1,0 +1,7 @@
+build/
+.gradle/
+tmp/
+app/src/main/jniLibs/
+app/src/main/assets/
+*.iml
+local.properties
